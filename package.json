@@ -4,9 +4,26 @@
   "description": "A simple Node.js Express application",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "test": "jest",
+    "test:ci": "jest --ci --coverage --reporters=default --reporters=jest-junit",
+    "lint": "eslint .",
+    "lint:ci": "eslint . --format junit --output-file reports/eslint-report.xml"
+  },
+  "jest": {
+    "coverageReporters": [
+      "text",
+      "cobertura"
+    ],
+    "coverageDirectory": "reports/coverage"
   },
   "dependencies": {
     "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.1",
+    "jest": "^30.3.0",
+    "jest-junit": "^16.0.0",
+    "supertest": "^7.2.2"
   }
 }
